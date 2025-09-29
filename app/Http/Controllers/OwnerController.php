@@ -20,9 +20,16 @@ class OwnerController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(StoreOwnerRequest $request)
     {
-        //
+        $request->validate([
+            'forename' => ['required', 'string', 'max:255'],
+            'surname' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email']
+        ]);
+
+        $this->store($request);
+        return view('welcome')->with('owners', $this->index());
     }
 
     /**
@@ -65,5 +72,6 @@ class OwnerController extends Controller
     public function destroy(Owner $owner)
     {
         $owner->delete();
+        return view('welcome')->with('owners', $this->index());
     }
 }
